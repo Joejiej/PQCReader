@@ -76,7 +76,7 @@ public class PQCertTool {
         System.out.println("\n[1/3] Generating CI Dilithium keypair + self-signed cert...");
         KeyPair ciKeys = PQCUtil.generateDilithiumKeyPair();
         X509Certificate ciCert = generateDilithiumSelfSignedCert(
-                ciKeys, "CN=Aliro_CI, O=Aliro, C=CN");
+                ciKeys, "CN=Issuer, O=MyOrg, C=CN");
         savePrivateKeyToPem(ciKeys.getPrivate(), outDir + "/CI_dilithium_priv.pem");
         saveCertToPem(ciCert, outDir + "/CI_dilithium_cert.pem");
         System.out.println("  -> CI_dilithium_priv.pem");
@@ -86,7 +86,7 @@ public class PQCertTool {
         System.out.println("\n[2/3] Generating Reader Dilithium keypair + CI-signed cert...");
         KeyPair readerDilKeys = PQCUtil.generateDilithiumKeyPair();
         X509Certificate readerCert = generateDilithiumCertSignedByCI(
-                readerDilKeys.getPublic(), "CN=Aliro_Reader, O=Aliro, C=CN",
+                readerDilKeys.getPublic(), "CN=Reader, O=MyOrg, C=CN",
                 ciKeys.getPrivate(), ciCert);
         savePrivateKeyToPem(readerDilKeys.getPrivate(), outDir + "/Reader_dilithium_priv.pem");
         saveCertToPem(readerCert, outDir + "/Reader_dilithium_cert.pem");
@@ -148,7 +148,8 @@ public class PQCertTool {
             PublicKey subjectPub, String subjectDN,
             PrivateKey caPriv, X509Certificate caCert) throws Exception {
 
-        X500Name issuer  = new X500Name(caCert.getSubjectX500Principal().getName());
+        // keep the CA subject exactly as encoded (getName() would reverse the RDN order)
+        X500Name issuer  = X500Name.getInstance(caCert.getSubjectX500Principal().getEncoded());
         X500Name subject = new X500Name(subjectDN);
         BigInteger serial = BigInteger.valueOf(System.currentTimeMillis());
         Date from = new Date();
