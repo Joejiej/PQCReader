@@ -1,6 +1,6 @@
-# PQCReader
+# PQ-Aliro NFC Reader (PC side)
 
-**PQ-Aliro NFC Reader (PC side)** — A post-quantum cryptographic implementation of the Aliro 1.0 NFC access-control protocol, using ML-KEM (Kyber) and ML-DSA (Dilithium).
+A post-quantum cryptographic implementation of the Aliro 1.0 NFC access-control protocol, using ML-KEM (Kyber) and ML-DSA (Dilithium).
 
 ## Overview
 
@@ -14,7 +14,7 @@ This is the PC-side NFC reader component of the PQ-Aliro project. It communicate
 ## Repository Structure
 
 ```
-PQCReader/
+reader/
 ├── pom.xml                              # Maven build config
 ├── src/main/java/org/example/
 │   ├── Main.java                        # Entry stub
@@ -73,7 +73,7 @@ Expected: 200/200 PASSED.
 ## Run with Real NFC Hardware
 
 1. Connect a USB NFC reader (e.g., ACS ACR122U) to the PC.
-2. Install the companion Android app: [Ailiro_UD](https://github.com/Joejiej/Ailiro_UD).
+2. Install the companion Android HCE app (separate anonymized repository, see the paper's Open Science appendix).
 3. Launch the reader:
 
 ```bash
@@ -87,7 +87,7 @@ java -jar target/Aliro_Reader-1.0-SNAPSHOT.jar
    - `9` — Benchmark (5 iterations, real timing)
    - `0` — Exit
 
-5. Place the Android phone (with Ailiro_UD app in foreground) on the NFC reader.
+5. Place the Android phone (with the HCE app in foreground) on the NFC reader.
 
 ## Configuration
 
@@ -101,11 +101,10 @@ public static int DILITHIUM_LEVEL = 3;      // 2 | 3 | 5
 
 Default: D3×K768 (ML-DSA-65 + ML-KEM-768, NIST Security Level 3).
 
-## Related
+## Review note
 
-- **Android UD app**: https://github.com/Joejiej/Ailiro_UD
-- **Paper + full project**: https://github.com/Joejiej/Aliro_Paper
-- **Aliro 1.0 specification**: CSA, 2024
+This repository is an anonymized artifact for double-blind review. All keys and
+certificates under `src/main/resources/cert/` are test material generated for this work.
 
 ## License
 
