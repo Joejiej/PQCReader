@@ -177,7 +177,7 @@ public class PQAliroProtocolTest {
         check("UD verifies Reader signature", readerSigOk);
 
         // 3c. UD builds reauthdata and signs with its UD Dilithium SK
-        byte[] reauthdata = buildToAuthData(readerId32, udTransAH0, transId,
+        byte[] reauthdata = buildUdAuthData(readerId32, udTransAH0, transId, udSideReaderPK,
                 new byte[]{0x4E, (byte)0x88, 0x7B, 0x4C});
         byte[] udSig = PQCUtil.dilithiumSign(reauthdata, udLT.getPrivate());
         check("UD Dilithium sig size matches config",
@@ -374,6 +374,19 @@ public class PQAliroProtocolTest {
         o.write(0x4D); o.write(0x20); o.write(readerId32, 0, 32);
         o.write(0x4A); o.write(0x40); o.write(transAH0, 0, transAH0.length);   // length = 64
         o.write(0x4C); o.write(0x10); o.write(transId, 0, 16);
+        o.write(0x93); o.write(0x04); o.write(usageTag4, 0, 4);
+        return o.toByteArray();
+    }
+
+    /** UD-side signed data: as buildToAuthData, plus SHA-256 of the Reader key the UD verified. */
+    static byte[] buildUdAuthData(byte[] readerId32, byte[] transAH0, byte[] transId,
+                                  java.security.PublicKey readerPk, byte[] usageTag4) throws Exception {
+        ByteArrayOutputStream o = new ByteArrayOutputStream();
+        o.write(0x4D); o.write(0x20); o.write(readerId32, 0, 32);
+        o.write(0x4A); o.write(0x40); o.write(transAH0, 0, transAH0.length);
+        o.write(0x4C); o.write(0x10); o.write(transId, 0, 16);
+        byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(readerPk.getEncoded());
+        o.write(0x9D); o.write(0x20); o.write(h, 0, 32);
         o.write(0x93); o.write(0x04); o.write(usageTag4, 0, 4);
         return o.toByteArray();
     }

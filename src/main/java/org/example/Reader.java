@@ -1766,6 +1766,12 @@ public class Reader {
         reauth.write(this.transAH0, 0, this.transAH0.length);
         reauth.write(0x4C); reauth.write(0x10);
         reauth.write(this.transaction_identifier, 0, 16);
+        // Bind the UD signature to the Reader key the UD authenticated:
+        // SHA-256 of the Reader's long-term public key (SubjectPublicKeyInfo encoding).
+        byte[] readerKeyHash = java.security.MessageDigest.getInstance("SHA-256")
+                .digest(this.getPublicKey().getEncoded());
+        reauth.write(0x9D); reauth.write(0x20);
+        reauth.write(readerKeyHash, 0, 32);
         reauth.write(0x93); reauth.write(0x04);
         reauth.write(0x4E); reauth.write(0x88); reauth.write(0x7B); reauth.write(0x4C);
 
