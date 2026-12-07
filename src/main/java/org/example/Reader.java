@@ -43,6 +43,12 @@ public class Reader {
 
     public static void main(String[] args) throws Exception {
 
+        // Optional run-time mode override: -Daliro.mode=classic selects the ECC baseline, -Daliro.mode=pq the PQ flow
+        String modeOverride = System.getProperty("aliro.mode");
+        if (modeOverride != null) {
+            PQCConfig.MODE = modeOverride.equalsIgnoreCase("classic") ? PQCConfig.Mode.CLASSIC : PQCConfig.Mode.PQ;
+        }
+
         // 显式注册 BouncyCastle + BCPQC provider（确保 CertGenerator 等类可用）
         if (java.security.Security.getProvider("BC") == null) {
             java.security.Security.addProvider(new org.bouncycastle.jce.provider.BouncyCastleProvider());

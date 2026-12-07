@@ -114,4 +114,4 @@ For research and evaluation purposes.
 
 If you use this code in academic work, please cite:
 
-> Post-Quantum Aliro: Integrating NIST Post-Quantum Cryptography Standards into NFC Access Control.
+> Post-Quantum Aliro: Integrating ML-KEM and ML-DSA into NFC Access Control.
