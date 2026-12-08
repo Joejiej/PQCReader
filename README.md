@@ -9,7 +9,7 @@ This is the PC-side NFC reader component of the PQ-Aliro project. It communicate
 - **Key encapsulation**: ML-KEM-768 (CRYSTALS-Kyber), FIPS 203
 - **Digital signatures**: ML-DSA-65 (CRYSTALS-Dilithium), FIPS 204
 - **Crypto backend**: BouncyCastle 1.78 BCPQC
-- **NFC interface**: `javax.smartcardio` (PC/SC), compatible with ACR122U and similar USB readers
+- **NFC interface**: `javax.smartcardio` (PC/SC), any PC/SC contactless reader (the measurements in the paper use an HID OMNIKEY 5427 CK)
 
 ## Repository Structure
 
@@ -72,7 +72,7 @@ Expected: 200/200 PASSED.
 
 ## Run with Real NFC Hardware
 
-1. Connect a USB NFC reader (e.g., ACS ACR122U) to the PC.
+1. Connect a PC/SC contactless reader to the PC.
 2. Install the companion Android HCE app (separate anonymized repository, see the paper's Open Science appendix).
 3. Launch the reader:
 
@@ -91,7 +91,8 @@ java -jar target/Aliro_Reader-1.0-SNAPSHOT.jar
 
 ## Configuration
 
-Edit `src/main/java/org/example/PQCConfig.java` to switch between PQ and ECC modes, or to change the security level:
+The mode can be selected at start-up without rebuilding, `java -Daliro.mode=pq|classic -jar ...` (default: `pq`).
+The parameter set is fixed in `src/main/java/org/example/PQCConfig.java`:
 
 ```java
 public static Mode MODE = Mode.PQ;          // PQ or CLASSIC
@@ -100,6 +101,26 @@ public static int DILITHIUM_LEVEL = 3;      // 2 | 3 | 5
 ```
 
 Default: D3×K768 (ML-DSA-65 + ML-KEM-768, NIST Security Level 3).
+
+## Full-chain simulation (no NFC hardware)
+
+`sim/` runs the benchmark code path of this application against the HCE service and
+protocol classes of the User-Device application in one JVM, with a byte-array channel
+in place of NFC and stand-ins for the Android framework and Keystore classes:
+
+```bash
+PHONE_REPO=/path/to/user-device-repo sim/run-sim.sh
+```
+
+Expected: 12/12 PASSED (regular transactions with the APDU counts of the paper, and
+four further cases: a corrupted AUTH1 response, a Reader certificate from a different
+issuer, a Reader signature that does not match the certified key, and a regular
+transaction after these failures). `sim/run-sim-ecc.sh` does the same for the ECC baseline.
+
+## Measurement data
+
+`measurements/` contains the raw logs of all latency measurements reported in the
+paper and the scripts that compute the reported statistics; see `measurements/README.md`.
 
 ## Review note
 

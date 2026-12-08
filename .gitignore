@@ -12,3 +12,8 @@ Thumbs.db
 
 # Logs
 *.log
+!measurements/logs/*.log
+
+# Simulation build output
+sim/build/
+sim/build-ecc/
