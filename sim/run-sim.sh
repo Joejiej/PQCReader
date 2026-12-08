@@ -21,5 +21,5 @@ javac -nowarn -encoding UTF-8 -d "$OUT/classes" -cp "$CP" "${SRC[@]}" 2>&1 | gre
 [ -f "$OUT/classes/org/example/ChainSimulation.class" ] || { echo "compilation failed"; exit 2; }
 echo "reader: $(git -C "$READER_REPO" rev-parse --short HEAD)$(git -C "$READER_REPO" diff --quiet || echo '+local changes')   phone: $(git -C "$PHONE_REPO" rev-parse --short HEAD)$(git -C "$PHONE_REPO" diff --quiet || echo '+local changes')"
 cd "$READER_REPO"
-java -Dfile.encoding=UTF-8 -cp "$OUT/classes:$CP" org.example.ChainSimulation \
+java -Dfile.encoding=UTF-8 -Daliro.registry="$OUT/registered_credentials.txt" -cp "$OUT/classes:$CP" org.example.ChainSimulation \
   "$READER_REPO/src/main/resources/cert_pq" "$PHONE_REPO/app/src/main/assets" "${1:-5}"

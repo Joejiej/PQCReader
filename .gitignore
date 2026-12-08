@@ -14,6 +14,9 @@ Thumbs.db
 *.log
 !measurements/logs/*.log
 
+# Reader state
+registered_credentials.txt
+
 # Simulation build output
 sim/build/
 sim/build-ecc/

@@ -115,6 +115,7 @@ public class Reader {
             System.out.println("6. Test AUTH1 Command");
             System.out.println("7. Full Protocol test");
             System.out.println("9. Benchmark (5 iterations, real timing)");
+            System.out.println("10. Enrol the credential of the presented device (one transaction)");
             System.out.println("0. Exit");
             System.out.print("Choose option: ");
 
@@ -149,6 +150,14 @@ public class Reader {
                         break;
                     case 9:
                         testFullProtocolBenchmark(5);
+                        break;
+                    case 10:
+                        registry.setEnrolNext(true);
+                        try {
+                            testFullProtocol();
+                        } finally {
+                            registry.setEnrolNext(false);
+                        }
                         break;
                     case 0:
                         disconnect();
@@ -278,8 +287,8 @@ public class Reader {
 
         AUTH0response = sendApduList(AUTH0command);
         for(ResponseAPDU responseAPDU : AUTH0response){
-            System.out.println("Response: " + Hex.toHexString(responseAPDU.getBytes()));
-            System.out.println("SW: " + String.format("%04X", responseAPDU.getSW()));
+            if (!QUIET) System.out.println("Response: " + Hex.toHexString(responseAPDU.getBytes()));
+            if (!QUIET) System.out.println("SW: " + String.format("%04X", responseAPDU.getSW()));
         }
         getAUTH0resp(AUTH0response);
 
@@ -318,8 +327,8 @@ public class Reader {
 
         AUTH1response = sendApduList(AUTH1command);
         for(ResponseAPDU responseAPDU : AUTH1response){
-            System.out.println("Response: " + Hex.toHexString(responseAPDU.getBytes()));
-            System.out.println("SW: " + String.format("%04X", responseAPDU.getSW()));
+            if (!QUIET) System.out.println("Response: " + Hex.toHexString(responseAPDU.getBytes()));
+            if (!QUIET) System.out.println("SW: " + String.format("%04X", responseAPDU.getSW()));
         }
         getAUTH1resp(AUTH1response);
 
@@ -346,13 +355,13 @@ public class Reader {
 
         for (CommandAPDU command : LOADCERTcommand){
             byte[] bytestype = command.getBytes();
-            System.out.println("Sending LOADCERTcommand APDU: " + Hex.toHexString(bytestype));
+            if (!QUIET) System.out.println("Sending LOADCERTcommand APDU: " + Hex.toHexString(bytestype));
         }
 
         LOADCERTresponse = sendApduList(LOADCERTcommand);
         for(ResponseAPDU responseAPDU : LOADCERTresponse){
-            System.out.println("Response: " + Hex.toHexString(responseAPDU.getBytes()));
-            System.out.println("SW: " + String.format("%04X", responseAPDU.getSW()));
+            if (!QUIET) System.out.println("Response: " + Hex.toHexString(responseAPDU.getBytes()));
+            if (!QUIET) System.out.println("SW: " + String.format("%04X", responseAPDU.getSW()));
         }
 
     }
@@ -577,6 +586,24 @@ public class Reader {
     private byte[]  kyber_encap_ciphertext;        // UD's encapsulation result (received in AUTH0 response)
     private byte[]  ud_noise;                      // UD's 32-byte noise (received in AUTH0 response)
     private byte[]  kyber_shared_secret;           // result of Kyber.Decap
+    private byte[][] sessionKeys;                  // SKReader, StepUpSK, BleSK, URSK of the last accepted transaction
+    private final CredentialRegistry registry = CredentialRegistry.shared();
+    /** -Daliro.quiet=true suppresses the per-APDU hex dump (used for latency measurements). */
+    private static final boolean QUIET = Boolean.getBoolean("aliro.quiet");
+
+    /** Session keys of the last accepted transaction, or null if the last transaction was not accepted. */
+    public byte[][] getSessionKeys() { return sessionKeys; }
+
+    /** Erases the ephemeral secrets of the current transaction. */
+    private void eraseEphemeralSecrets() {
+        if (this.kyber_shared_secret != null) Arrays.fill(this.kyber_shared_secret, (byte) 0);
+        if (this.hs != null) Arrays.fill(this.hs, (byte) 0);
+        if (this.expeditedSKDevice != null) Arrays.fill(this.expeditedSKDevice, (byte) 0);
+        this.kyber_shared_secret = null;
+        this.hs = null;
+        this.expeditedSKDevice = null;
+        this.reader_kyber_keypair = null;
+    }
     private byte[]  ud_dilithium_pubkey_raw;       // UD's long-term Dilithium pub key (raw bytes, received in AUTH1 response)
     private PublicKey ud_dilithium_pubkey;
     private byte[]  transAH0;                      // SHAKE256-512 of transcript (64 bytes)
@@ -993,7 +1020,7 @@ public class Reader {
         profile.setProfile(new byte[]{0x00, 0x00});
 
         byte[] cert = this.readerCert.getEncoded();
-        System.out.println(Arrays.toString(cert));
+        if (!QUIET) System.out.println(Arrays.toString(cert));
 
         ASN1InputStream asn1 = new ASN1InputStream(cert);
         ASN1Primitive obj = asn1.readObject();
@@ -1454,6 +1481,8 @@ public class Reader {
         }
 
         // 重置本会话的 transcript / counter 状态
+        eraseEphemeralSecrets();
+        this.sessionKeys = null;
         baosATH0ComMes.reset();
         baosATH0ResMes.reset();
         this.expedited_device_counter = 0x00000001;
@@ -1461,12 +1490,12 @@ public class Reader {
 
         List<CommandAPDU> apdus = CreateAUTH0_PQ();
         for (CommandAPDU c : apdus) {
-            System.out.println("Sending AUTH0 APDU: " + Hex.toHexString(c.getBytes()));
+            if (!QUIET) System.out.println("Sending AUTH0 APDU: " + Hex.toHexString(c.getBytes()));
         }
         List<ResponseAPDU> resps = sendApduList(apdus);
         for (ResponseAPDU r : resps) {
-            System.out.println("Response: " + Hex.toHexString(r.getBytes()));
-            System.out.println("SW: " + String.format("%04X", r.getSW()));
+            if (!QUIET) System.out.println("Response: " + Hex.toHexString(r.getBytes()));
+            if (!QUIET) System.out.println("SW: " + String.format("%04X", r.getSW()));
         }
         getAUTH0resp_PQ(resps);
     }
@@ -1483,12 +1512,12 @@ public class Reader {
 
         List<CommandAPDU> apdus = CreateAUTH1_PQ();
         for (CommandAPDU c : apdus) {
-            System.out.println("Sending AUTH1 APDU: " + Hex.toHexString(c.getBytes()));
+            if (!QUIET) System.out.println("Sending AUTH1 APDU: " + Hex.toHexString(c.getBytes()));
         }
         List<ResponseAPDU> resps = sendApduList(apdus);
         for (ResponseAPDU r : resps) {
-            System.out.println("Response: " + Hex.toHexString(r.getBytes()));
-            System.out.println("SW: " + String.format("%04X", r.getSW()));
+            if (!QUIET) System.out.println("Response: " + Hex.toHexString(r.getBytes()));
+            if (!QUIET) System.out.println("SW: " + String.format("%04X", r.getSW()));
         }
         getAUTH1resp_PQ(resps);
     }
@@ -1600,6 +1629,8 @@ public class Reader {
         int[] lenInfo = readBerLengthWithSize(all, inc);
         ctLen = lenInfo[0];
         inc  += lenInfo[1];
+        if (ctLen != PQCConfig.kyberCiphertextSize())
+            throw new Exception("KEM ciphertext has unexpected length " + ctLen);
         byte[] encapCt = new byte[ctLen];
         System.arraycopy(all, inc, encapCt, 0, ctLen);
         this.kyber_encap_ciphertext = encapCt;
@@ -1608,6 +1639,7 @@ public class Reader {
         if ((all[inc++] & 0xFF) != 0x43)
             throw new Exception("Expected Tag 0x43 (UD noise)");
         int nLen = all[inc++] & 0xFF;
+        if (nLen != 32) throw new Exception("UD noise has unexpected length " + nLen);
         this.ud_noise = new byte[nLen];
         System.arraycopy(all, inc, this.ud_noise, 0, nLen);
         inc += nLen;
@@ -1629,7 +1661,7 @@ public class Reader {
         System.arraycopy(resBytes, 0, transcript, comBytes.length,  resBytes.length);
         this.transAH0 = PQCUtil.generateTransAH0(transcript);
 
-        // 6) HS = HMAC-SHA256(key=Se, msg=transAH0)；  SK_device = HKDF-Expand(HS,"enc"||transAH0,32)
+        // 6) HS = HMAC-SHA256(key=Se, msg=transAH0)；  SK_device = HKDF-Expand(HS,"UD"||transAH0,32)
         this.hs = PQCUtil.deriveHS(this.kyber_shared_secret, this.transAH0);
         this.expeditedSKDevice = PQCUtil.expandSKDevice(this.hs, this.transAH0);
         System.out.println("[PQ] Kyber shared secret derived; SK_device established.");
@@ -1690,7 +1722,27 @@ public class Reader {
 
     // ----------------- getAUTH1resp (PQ) ---------------------- //
 
+    /**
+     * Processes the AUTH1 response. The User Device is accepted only if the response decrypts,
+     * its signature verifies, and the presented public key is a registered credential. On
+     * acceptance the four session keys are derived; in every case the ephemeral secrets of the
+     * transaction are erased.
+     */
     public void getAUTH1resp_PQ(List<ResponseAPDU> apdus) throws Exception {
+        this.sessionKeys = null;
+        try {
+            verifyAUTH1resp_PQ(apdus);
+            this.sessionKeys = PQCUtil.expandSessionKeys(this.hs, this.transAH0);
+            System.out.println("[PQ] AUTH1 response verified — User Device authenticated.");
+        } finally {
+            eraseEphemeralSecrets();
+        }
+    }
+
+    private void verifyAUTH1resp_PQ(List<ResponseAPDU> apdus) throws Exception {
+        if (this.expeditedSKDevice == null) {
+            throw new Exception("PQ: AUTH1 response without a preceding AUTH0 in this transaction");
+        }
         // 1) 合并应答数据
         ByteArrayOutputStream combined = new ByteArrayOutputStream();
         for (ResponseAPDU apdu : apdus) {
@@ -1789,7 +1841,16 @@ public class Reader {
         if (!ok) {
             throw new Exception("PQ: User Device Dilithium signature verification failed!");
         }
-        System.out.println("[PQ] AUTH1 response verified — User Device authenticated.");
+        // The signature shows possession of the key; access requires that the key is a registered credential.
+        if (!registry.contains(this.ud_dilithium_pubkey_raw)) {
+            if (registry.enrolNext()) {
+                registry.add(this.ud_dilithium_pubkey_raw);
+                System.out.println("[PQ] Credential enrolled: "
+                        + CredentialRegistry.fingerprint(this.ud_dilithium_pubkey_raw));
+            } else {
+                throw new Exception("PQ: User Device credential is not registered");
+            }
+        }
     }
 
     // ====================  BER-TLV length helpers  ==================== //

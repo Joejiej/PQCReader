@@ -241,24 +241,35 @@ public final class PQCUtil {
     }
 
     /**
-     * HKDF-Expand: SKDevice = HKDF-Expand(PRK=HS, info="enc"‖transAH0, L=32).
-     *
-     * @param hs       PRK from deriveHS()
-     * @param transAH0 same hash used in deriveHS
-     * @return         32-byte session key
+     * HKDF-Expand (RFC 5869, expand step only): HKDF-Expand(PRK=HS, info=label‖transAH0, L=32).
      */
-    public static byte[] expandSKDevice(byte[] hs, byte[] transAH0) {
-        byte[] label = "enc".getBytes(StandardCharsets.US_ASCII);
-        byte[] info  = new byte[label.length + transAH0.length];
-        System.arraycopy(label,   0, info, 0,            label.length);
-        System.arraycopy(transAH0, 0, info, label.length, transAH0.length);
+    public static byte[] hkdfExpand(byte[] hs, String label, byte[] transAH0) {
+        byte[] l = label.getBytes(StandardCharsets.US_ASCII);
+        byte[] info  = new byte[l.length + transAH0.length];
+        System.arraycopy(l,        0, info, 0,        l.length);
+        System.arraycopy(transAH0, 0, info, l.length, transAH0.length);
 
         HKDFBytesGenerator hkdf = new HKDFBytesGenerator(new SHA256Digest());
-        hkdf.init(new HKDFParameters(hs, null, info));
+        hkdf.init(HKDFParameters.skipExtractParameters(hs, info));
 
-        byte[] skDevice = new byte[32];
-        hkdf.generateBytes(skDevice, 0, 32);
-        return skDevice;
+        byte[] out = new byte[32];
+        hkdf.generateBytes(out, 0, 32);
+        return out;
+    }
+
+    /** Handshake key: SKDevice = HKDF-Expand(HS, "UD"‖transAH0, 32). */
+    public static byte[] expandSKDevice(byte[] hs, byte[] transAH0) {
+        return hkdfExpand(hs, "UD", transAH0);
+    }
+
+    /** Labels of the four session keys, in the order returned by {@link #expandSessionKeys}. */
+    public static final String[] SESSION_KEY_LABELS = {"R", "StepUp", "Ble", "UWB Ranging"};
+
+    /** Session keys SKReader, StepUpSK, BleSK, URSK: HKDF-Expand(HS, label‖transAH0, 32) each. */
+    public static byte[][] expandSessionKeys(byte[] hs, byte[] transAH0) {
+        byte[][] keys = new byte[SESSION_KEY_LABELS.length][];
+        for (int i = 0; i < keys.length; i++) keys[i] = hkdfExpand(hs, SESSION_KEY_LABELS[i], transAH0);
+        return keys;
     }
 
     // ================================================================== //

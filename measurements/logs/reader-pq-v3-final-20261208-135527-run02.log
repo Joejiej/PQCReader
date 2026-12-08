@@ -1,0 +1,125 @@
+PQCConfig: mode=PQ  dilithiumLevel=3  kyberLevel=768
+Initialized with policy: 
+Using NFC reader: HID OMNIKEY 5427 CK
+NFC Reader Client initialized
+
+=== NFC Reader Client Menu ===
+1. List NFC Readers
+2. Wait for Android Device
+3. Test SelectCommand
+4. Test AUTH0 Command
+5. Test LOADCERT Command
+6. Test AUTH1 Command
+7. Full Protocol test
+9. Benchmark (5 iterations, real timing)
+10. Enrol the credential of the presented device (one transaction)
+0. Exit
+Choose option: 
+--- Waiting for Android Device ---
+Please bring your Android device close to the NFC reader...
+Press Ctrl+C to cancel
+✓ Android device detected!
+Card ATR: 3b8d800143440005313086ba004b4512def1
+Protocol: T=1
+
+=== NFC Reader Client Menu ===
+1. List NFC Readers
+2. Wait for Android Device
+3. Test SelectCommand
+4. Test AUTH0 Command
+5. Test LOADCERT Command
+6. Test AUTH1 Command
+7. Full Protocol test
+9. Benchmark (5 iterations, real timing)
+10. Enrol the credential of the presented device (one transaction)
+0. Exit
+Choose option: 
+=== BENCHMARK: D3×K768 (5 iterations) ===
+Phase,Iter,ms
+--- Iter 1/5 ---
+
+--- Testing AUTH0 command (PQ — Kyber768) ---
+[PQ] Kyber shared secret derived; SK_device established.
+AUTH0,1,463
+
+--- LOADCERT Test ---
+LOADCERT,1,970
+
+--- Testing AUTH1 command (PQ — Dilithium3) ---
+[PQ] AUTH1 response verified — User Device authenticated.
+AUTH1,1,1893
+TOTAL,1,3327
+--- Iter 2/5 ---
+
+--- Testing AUTH0 command (PQ — Kyber768) ---
+[PQ] Kyber shared secret derived; SK_device established.
+AUTH0,2,425
+
+--- LOADCERT Test ---
+LOADCERT,2,937
+
+--- Testing AUTH1 command (PQ — Dilithium3) ---
+[PQ] AUTH1 response verified — User Device authenticated.
+AUTH1,2,2015
+TOTAL,2,3378
+--- Iter 3/5 ---
+
+--- Testing AUTH0 command (PQ — Kyber768) ---
+[PQ] Kyber shared secret derived; SK_device established.
+AUTH0,3,436
+
+--- LOADCERT Test ---
+LOADCERT,3,953
+
+--- Testing AUTH1 command (PQ — Dilithium3) ---
+[PQ] AUTH1 response verified — User Device authenticated.
+AUTH1,3,1973
+TOTAL,3,3363
+--- Iter 4/5 ---
+
+--- Testing AUTH0 command (PQ — Kyber768) ---
+[PQ] Kyber shared secret derived; SK_device established.
+AUTH0,4,442
+
+--- LOADCERT Test ---
+LOADCERT,4,943
+
+--- Testing AUTH1 command (PQ — Dilithium3) ---
+[PQ] AUTH1 response verified — User Device authenticated.
+AUTH1,4,1951
+TOTAL,4,3337
+--- Iter 5/5 ---
+
+--- Testing AUTH0 command (PQ — Kyber768) ---
+[PQ] Kyber shared secret derived; SK_device established.
+AUTH0,5,434
+
+--- LOADCERT Test ---
+LOADCERT,5,950
+
+--- Testing AUTH1 command (PQ — Dilithium3) ---
+[PQ] AUTH1 response verified — User Device authenticated.
+AUTH1,5,1982
+TOTAL,5,3366
+
+=== RESULTS: D3×K768 ===
+Phase      | min(ms) | max(ms) | avg(ms)
+AUTH0      |     425 |     463 |     440
+LOADCERT   |     937 |     970 |     950
+AUTH1      |    1893 |    2015 |    1962
+TOTAL      |    3327 |    3378 |    3354
+Config: D3×K768
+
+=== NFC Reader Client Menu ===
+1. List NFC Readers
+2. Wait for Android Device
+3. Test SelectCommand
+4. Test AUTH0 Command
+5. Test LOADCERT Command
+6. Test AUTH1 Command
+7. Full Protocol test
+9. Benchmark (5 iterations, real timing)
+10. Enrol the credential of the presented device (one transaction)
+0. Exit
+Choose option: Disconnected from Android device
+Exiting...

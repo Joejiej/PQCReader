@@ -22,6 +22,8 @@ public class FakeNfcChannel extends CardChannel {
     }
     private final HostApduService phone;
     public final List<Exchange> log = new ArrayList<>();
+    /** Every command APDU handed to transmit(), in order (GET RESPONSE commands issued by this class are not included). */
+    public final List<byte[]> sent = new ArrayList<>();
     private Exchange cur;
     /** Optional hook used by the negative tests to corrupt a response before the Reader sees it. */
     public java.util.function.BiFunction<Integer, byte[], byte[]> tamper;
@@ -30,6 +32,7 @@ public class FakeNfcChannel extends CardChannel {
 
     @Override public ResponseAPDU transmit(CommandAPDU command) throws CardException {
         byte[] cmd = command.getBytes();
+        sent.add(cmd.clone());
         int ins = cmd[1] & 0xFF;
         if (cur == null || cur.ins != ins || cur.sw != 0) { cur = new Exchange(); cur.ins = ins; log.add(cur); }
         cur.cmdChunks++; cur.cmdData += Math.max(0, cmd.length - 6);

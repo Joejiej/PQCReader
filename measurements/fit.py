@@ -1,6 +1,6 @@
 """Per-exchange time as a function of the bytes carried, and the time budget of a transaction.
 
-Usage: python3 fit.py logs/phone-pq-decomp-20261208-102432-main.csv
+Usage: python3 fit.py logs/phone-pq-v3-decomp-20261208-135952-main.csv
 
 An interval runs from the moment the User Device receives one command to the moment it
 receives the next one. It therefore covers the response to the first command and the

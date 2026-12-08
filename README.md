@@ -85,9 +85,17 @@ java -jar target/Aliro_Reader-1.0-SNAPSHOT.jar
    - `2` — Wait for Android device
    - `7` — Full protocol test (single run)
    - `9` — Benchmark (5 iterations, real timing)
+   - `10` — Enrol the credential of the presented device (one transaction)
    - `0` — Exit
 
 5. Place the Android phone (with the HCE app in foreground) on the NFC reader.
+
+In the post-quantum mode the Reader accepts an AUTH1 response only if the public key it
+carries is a registered credential. Enrol a device once with menu item `10` (or start the
+Reader with `-Daliro.enroll=true`); the SHA-256 fingerprints of the registered keys are
+kept in `registered_credentials.txt` (another file can be named with
+`-Daliro.registry=<path>`). `-Daliro.quiet=true` suppresses the per-APDU console output;
+the latency measurements were taken with this option.
 
 ## Configuration
 
@@ -112,10 +120,14 @@ in place of NFC and stand-ins for the Android framework and Keystore classes:
 PHONE_REPO=/path/to/user-device-repo sim/run-sim.sh
 ```
 
-Expected: 12/12 PASSED (regular transactions with the APDU counts of the paper, and
-four further cases: a corrupted AUTH1 response, a Reader certificate from a different
-issuer, a Reader signature that does not match the certified key, and a regular
-transaction after these failures). `sim/run-sim-ecc.sh` does the same for the ECC baseline.
+Expected: 28/28 PASSED. The checks cover regular transactions with the APDU counts of the
+paper, the four session keys on both sides, and the removal of the per-transaction
+secrets, and these negative cases: an unregistered credential, a corrupted AUTH1
+response, a Reader certificate from a different issuer, an expired Reader certificate, a
+Reader signature that does not match the certified key, commands out of order or
+repeated (a replayed AUTH1, LOADCERT without AUTH0, AUTH1 without LOADCERT, a second
+LOADCERT), and an AUTH0 command with a reader-identifier of the wrong length.
+`sim/run-sim-ecc.sh` runs the ECC baseline (5/5 PASSED).
 
 ## Measurement data
 

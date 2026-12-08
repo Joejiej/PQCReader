@@ -1,0 +1,130 @@
+PQCConfig: mode=CLASSIC  dilithiumLevel=3  kyberLevel=768
+Initialized with policy: 
+Using NFC reader: HID OMNIKEY 5427 CK
+NFC Reader Client initialized
+
+=== NFC Reader Client Menu ===
+1. List NFC Readers
+2. Wait for Android Device
+3. Test SelectCommand
+4. Test AUTH0 Command
+5. Test LOADCERT Command
+6. Test AUTH1 Command
+7. Full Protocol test
+9. Benchmark (5 iterations, real timing)
+10. Enrol the credential of the presented device (one transaction)
+0. Exit
+Choose option: 
+--- Waiting for Android Device ---
+Please bring your Android device close to the NFC reader...
+Press Ctrl+C to cancel
+✓ Android device detected!
+Card ATR: 3b8d800143440005313086ba004b4512def1
+Protocol: T=1
+
+=== NFC Reader Client Menu ===
+1. List NFC Readers
+2. Wait for Android Device
+3. Test SelectCommand
+4. Test AUTH0 Command
+5. Test LOADCERT Command
+6. Test AUTH1 Command
+7. Full Protocol test
+9. Benchmark (5 iterations, real timing)
+10. Enrol the credential of the presented device (one transaction)
+0. Exit
+Choose option: 
+=== BENCHMARK: ECC-Classic (5 iterations) ===
+Phase,Iter,ms
+--- Iter 1/5 ---
+
+--- Testing AUTH0 command (Classic ECC) ---
+Sending AUTH0 APDU: 00800000814101004201015c0201018741049ed119b65f854b8d35a60c26c371162205808b8718c09c610cfa968260f426766e54c0ca4c54649ec2a1e6209817a2d4e69b00d2a70b2340b572ebfbe872fe444c10c824845db63ae87dd4f8bca88ebd04d64d2077626c000000000000000000000000006261636b5f646f6f720000000000000000
+AUTH0,1,60
+
+--- LOADCERT Test ---
+LOADCERT,1,96
+
+--- Testing AUTH1 command (Classic ECC) ---
+Sending AUTH1 APDU: 00810000454101009e406386a0ef2e785b4a7b29367c19b45aa0d89e2dd32a6950953c45ab00352923f0be778583a2516d73b63932914d62f5acf8d76d4ec9ad7ec4a62e84576c38272900
+[90, 65, 4, -93, 64, 110, 29, 30, 84, -119, 6, 110, -104, -72, -52, 25, 35, -68, 104, 127, -60, -99, 54, -79, -95, -70, -100, -16, 6, -82, 74, 90, 29, 106, -96, 70, 97, -114, -55, -11, 24, 56, 17, -25, 95, -97, 87, -1, 22, 96, -60, -58, -127, -69, -71, 92, 25, -128, -79, -65, -35, 23, 55, 85, 19, -50, -99, -98, 64, -67, 12, -60, -32, 67, 69, -13, 71, -72, 6, 50, -89, -43, 34, 23, -41, -117, 100, -49, 116, -120, -58, 86, 68, 77, 96, -88, -111, 12, -95, -54, -16, 44, 125, 65, -64, -49, -75, -42, -49, 14, 15, -105, -5, -50, -7, 76, -53, 28, 105, -118, 30, -85, 29, 89, 100, -112, -63, -31, 64, 113, -1, 110, -25, 94, 2, 0, 0]
+AUTH1,1,121
+TOTAL,1,277
+--- Iter 2/5 ---
+
+--- Testing AUTH0 command (Classic ECC) ---
+Sending AUTH0 APDU: 00800000814101004201015c020101874104bd8ff9416352c6ec48a65176afd6a48bfa032e7e7362c4774c6f32d7978fb27f35811af8f39775133c3c58fcdb60aa42c99a7abf27d9ece001ae3ff313db56094c104b9585b6bc5072f941cb767ad6133e594d2077626c000000000000000000000000006261636b5f646f6f720000000000000000
+AUTH0,2,53
+
+--- LOADCERT Test ---
+LOADCERT,2,71
+
+--- Testing AUTH1 command (Classic ECC) ---
+Sending AUTH1 APDU: 00810000454101009e400e7e21e2374a5ec29da54906a14407643c1307399e9374682ab5872304f2b7e83b9d943e2526ab3246001f2523cb92e6a05782ae7c9808e82b8ec1bbc989fa9200
+[90, 65, 4, -93, 64, 110, 29, 30, 84, -119, 6, 110, -104, -72, -52, 25, 35, -68, 104, 127, -60, -99, 54, -79, -95, -70, -100, -16, 6, -82, 74, 90, 29, 106, -96, 70, 97, -114, -55, -11, 24, 56, 17, -25, 95, -97, 87, -1, 22, 96, -60, -58, -127, -69, -71, 92, 25, -128, -79, -65, -35, 23, 55, 85, 19, -50, -99, -98, 64, -52, 71, -90, 108, 67, -2, -59, 90, -66, 51, 103, 108, -74, -101, -96, -54, -88, 100, 17, 29, -9, -24, 115, -63, -115, 98, -103, 120, -7, -75, 72, 58, -98, 58, 87, 56, -55, -106, -21, 81, -94, 75, -58, -116, 17, 86, 78, -51, 13, -111, 17, -115, -120, 23, 89, 118, -19, -118, 121, 6, -2, -66, -122, 93, 94, 2, 0, 0]
+AUTH1,2,78
+TOTAL,2,202
+--- Iter 3/5 ---
+
+--- Testing AUTH0 command (Classic ECC) ---
+Sending AUTH0 APDU: 00800000814101004201015c0201018741049a7e1ef0d6abf1b480d2544fb1360ff065370ca4930f0e887909ae2c01ffe8884eb184c74c5a89c2574055d1ba6a682588a3e35f4effa76f0c09defb536f704f4c10e0317fd27de6f73dd684af93d7e7c5fd4d2077626c000000000000000000000000006261636b5f646f6f720000000000000000
+AUTH0,3,54
+
+--- LOADCERT Test ---
+LOADCERT,3,78
+
+--- Testing AUTH1 command (Classic ECC) ---
+Sending AUTH1 APDU: 00810000454101009e40200b56074715a980f42ddf265370eeada67752ccb04258538f7d9dc084fdbd7998650098eefdff3e5a6d756e84736322f43319948691ccbbdfdf9bae190891ee00
+[90, 65, 4, -93, 64, 110, 29, 30, 84, -119, 6, 110, -104, -72, -52, 25, 35, -68, 104, 127, -60, -99, 54, -79, -95, -70, -100, -16, 6, -82, 74, 90, 29, 106, -96, 70, 97, -114, -55, -11, 24, 56, 17, -25, 95, -97, 87, -1, 22, 96, -60, -58, -127, -69, -71, 92, 25, -128, -79, -65, -35, 23, 55, 85, 19, -50, -99, -98, 64, -38, -79, 1, 46, -88, 36, -74, 61, 106, 88, 125, 36, 8, 108, 11, -16, -102, 105, 111, 29, 47, -120, 56, 101, -110, 61, 22, -108, 59, -36, 81, 94, -73, -10, 74, 26, -39, -128, 73, 111, 88, 69, -105, -68, -66, -105, -73, 94, -87, 61, -43, 89, -109, -13, 68, -115, -113, 1, 14, -60, 59, -5, 64, 40, 94, 2, 0, 0]
+AUTH1,3,81
+TOTAL,3,213
+--- Iter 4/5 ---
+
+--- Testing AUTH0 command (Classic ECC) ---
+Sending AUTH0 APDU: 00800000814101004201015c02010187410482349c3fd4be49893dedf567c631ff8725d0c6f9f0e56daf3dc65ae69d07454c94cc5db91697a49bccde0f9a76977c4b9820246262b858ea87da468052a251124c103bf8ca6631274eba90b813246676388d4d2077626c000000000000000000000000006261636b5f646f6f720000000000000000
+AUTH0,4,53
+
+--- LOADCERT Test ---
+LOADCERT,4,72
+
+--- Testing AUTH1 command (Classic ECC) ---
+Sending AUTH1 APDU: 00810000454101009e406a26c4aeeb75196c74af98d744ec773d3595cacc80297fbc781ee8a50cceda4be76bf78ed1934070394f36f9f5ccbf33e31f126fd9ffbb03c860eea2d5ed021e00
+[90, 65, 4, -93, 64, 110, 29, 30, 84, -119, 6, 110, -104, -72, -52, 25, 35, -68, 104, 127, -60, -99, 54, -79, -95, -70, -100, -16, 6, -82, 74, 90, 29, 106, -96, 70, 97, -114, -55, -11, 24, 56, 17, -25, 95, -97, 87, -1, 22, 96, -60, -58, -127, -69, -71, 92, 25, -128, -79, -65, -35, 23, 55, 85, 19, -50, -99, -98, 64, 108, 20, -33, 120, -68, 28, -8, -4, 77, -105, -47, -97, 101, -4, 36, -52, 65, -93, 77, -5, 57, -59, 64, 50, -81, -60, 56, -110, 57, -128, -104, -10, -12, 123, -89, 95, -83, 64, 73, -25, 102, -37, 125, -20, -13, 106, -73, -110, -6, 82, 114, -89, 114, 70, 48, 114, -46, 120, -111, -13, -102, 17, -97, 53, 94, 2, 0, 0]
+AUTH1,4,70
+TOTAL,4,195
+--- Iter 5/5 ---
+
+--- Testing AUTH0 command (Classic ECC) ---
+Sending AUTH0 APDU: 00800000814101004201015c020101874104b91b2cc16f1fc8b9b69d4b6fdb4b2dd05d6b776f2469e01119b29a06fe0678957084497b3484688224bf291a220481226c5b23e3cfdffe9ce029617fc6f875094c10396e31a14eabdb7ac63eb61a1c50ecd94d2077626c000000000000000000000000006261636b5f646f6f720000000000000000
+AUTH0,5,50
+
+--- LOADCERT Test ---
+LOADCERT,5,68
+
+--- Testing AUTH1 command (Classic ECC) ---
+Sending AUTH1 APDU: 00810000454101009e40c5dc891fe2d133e9733d0b8c85806c04e47547f9577ae623ff6e78a19261fbd6b0b399568b997e62f564c6792b186fd6d658806c0c2ae17a14c14392eb25019400
+[90, 65, 4, -93, 64, 110, 29, 30, 84, -119, 6, 110, -104, -72, -52, 25, 35, -68, 104, 127, -60, -99, 54, -79, -95, -70, -100, -16, 6, -82, 74, 90, 29, 106, -96, 70, 97, -114, -55, -11, 24, 56, 17, -25, 95, -97, 87, -1, 22, 96, -60, -58, -127, -69, -71, 92, 25, -128, -79, -65, -35, 23, 55, 85, 19, -50, -99, -98, 64, -122, -74, 34, -97, -13, 37, 106, -3, -30, 33, -36, 16, 0, 10, 63, 1, 109, 4, -67, 24, -67, -43, -53, -70, 66, -84, -63, -97, 92, -127, 77, -42, -79, 111, 66, 48, 127, -116, -27, -10, -65, -48, 35, 76, 77, 121, 127, -61, -110, 20, 70, 3, -60, 53, 27, 60, 58, 76, 26, 76, 15, 123, 32, 73, 94, 2, 0, 0]
+AUTH1,5,78
+TOTAL,5,196
+
+=== RESULTS: ECC-Classic ===
+Phase      | min(ms) | max(ms) | avg(ms)
+AUTH0      |      50 |      60 |      54
+LOADCERT   |      68 |      96 |      77
+AUTH1      |      70 |     121 |      85
+TOTAL      |     195 |     277 |     216
+Config: ECC-Classic
+
+=== NFC Reader Client Menu ===
+1. List NFC Readers
+2. Wait for Android Device
+3. Test SelectCommand
+4. Test AUTH0 Command
+5. Test LOADCERT Command
+6. Test AUTH1 Command
+7. Full Protocol test
+9. Benchmark (5 iterations, real timing)
+10. Enrol the credential of the presented device (one transaction)
+0. Exit
+Choose option: Disconnected from Android device
+Exiting...
