@@ -30,8 +30,13 @@ User-Device application (`TraceSink`), in microseconds.
     python3 stats.py  'logs/reader-ecc-final-*-run*.log'
     python3 decomp.py logs/phone-pq-decomp-20261208-102432-main.csv \
                       logs/phone-pq-decomp-20261208-102432-signer.csv
+    python3 fit.py    logs/phone-pq-decomp-20261208-102432-main.csv
 
 `stats.py` prints the mean and standard deviation over the ten invocation means for
 each phase and for the total; `decomp.py` prints, per transaction, the number of
 exchanges by instruction, the per-exchange intervals, and the timing of the
 cryptographic steps and of the signing-process connection.
+`fit.py` prints the time budget of a transaction (fragment transfer, wait in AUTH1,
+SELECT exchanges, processing on the User Device), the median interval between
+consecutive commands by the number of bytes carried, and a least-squares line through
+these medians (fixed cost per exchange plus cost per byte).
