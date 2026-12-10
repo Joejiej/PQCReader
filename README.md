@@ -147,4 +147,4 @@ For research and evaluation purposes.
 
 If you use this code in academic work, please cite:
 
-> Post-Quantum Aliro: Integrating ML-KEM and ML-DSA into NFC Access Control.
+> PQ-Aliro: A Post-Quantum Handshake for Aliro NFC Access Control.
